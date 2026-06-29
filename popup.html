@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="header-icon">
+          <img src="icons/icon48.png" width="24" height="24" alt="Icon" style="border-radius: 4px;">
+        </div>
+        <h1 class="header-title">Debug Mode</h1>
+      </div>
+    </header>
+
+    <!-- Current Tab Action -->
+    <div class="current-tab-section" id="currentTabSection">
+      <!-- Injected by popup.js when a matching domain is active -->
+    </div>
+
+    <!-- Add New Form (Hidden by default) -->
+    <div class="add-form-container" id="addFormContainer" style="display: none;">
+      <div class="section-title">Add New / Edit</div>
+      <form id="addConfigForm" class="add-form">
+        <input type="text" id="domainInput" placeholder="Domain (e.g. localhost:5174)" required>
+        <select id="modeInput" class="mode-select">
+          <option value="query">Query Param</option>
+          <option value="local_storage">Local Storage</option>
+        </select>
+        <div class="param-row">
+          <input type="text" id="keyInput" placeholder="Key (e.g. debug)" required>
+          <span class="param-sep">=</span>
+          <input type="text" id="valueInput" placeholder="Value (e.g. 1)" required>
+        </div>
+        <div class="ls-hint" id="lsHint" style="display:none">
+          ⚠️ localStorage stores strings. <code>true</code> becomes <code>"true"</code>, <code>1</code> becomes <code>"1"</code>. Make sure your app compares with loose <code>==</code> or <code>typeof</code>.
+        </div>
+        <button type="submit" style="display: none;">Submit</button>
+      </form>
+    </div>
+
+    <!-- Domain Configurations List -->
+    <div class="config-list-container">
+      <div class="section-header">
+        <div class="section-title">Saved Domains</div>
+        <button id="btnToggleAdd" class="btn-action" title="Add New">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+      </div>
+      <div class="config-list" id="configList">
+        <!-- Rendered by popup.js -->
+      </div>
+    </div>
+
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toastMsg">Action successful</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
